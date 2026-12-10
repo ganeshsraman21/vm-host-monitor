@@ -17,5 +17,6 @@ var app = builder.Build();
 app.UseExceptionHandler();
 app.MapOpenApi();
 app.MapVmEndpoints();
+app.MapHostEndpoints();
 
 app.Run();
