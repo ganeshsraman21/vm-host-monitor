@@ -15,6 +15,7 @@ internal sealed class DomainExceptionHandler(IProblemDetailsService problemDetai
             VmNotFoundException => (StatusCodes.Status404NotFound, "VM not found"),
             InvalidVmStateException => (StatusCodes.Status409Conflict, "Invalid VM state"),
             VmOperationInProgressException => (StatusCodes.Status409Conflict, "Operation in progress"),
+            PlatformNotSupportedException => (StatusCodes.Status503ServiceUnavailable, "Host metrics unavailable"),
             ArgumentException => (StatusCodes.Status400BadRequest, "Invalid request"),
             _ => (0, string.Empty)
         };
